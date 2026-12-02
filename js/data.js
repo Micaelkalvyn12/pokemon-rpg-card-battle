@@ -1,7 +1,8 @@
 const ATTACK_DESCRIPTIONS = {
   "Onda Psíquica": "Mew concentra energia mental e a lança em uma onda precisa que atravessa o campo de batalha.",
   "Explosão Mental": "Uma descarga psíquica explode ao redor do alvo e envolve Mew em uma barreira protetora.",
-  "Jato d’Água": "O Pokémon dispara um jato pressurizado que atinge o adversário em cheio.",
+  "Jato de Água": "O Pokémon dispara um jato pressurizado que atinge o adversário em cheio.",
+"Jato d’Água": "O Pokémon dispara um jato pressurizado que atinge o adversário em cheio.",
   "Giro de Concha": "Wartortle recolhe-se no casco e gira em alta velocidade, atingindo o oponente e reforçando sua proteção.",
   "Corte de Asa": "Pidgeotto corta o ar com as asas e desfere um golpe rápido contra o adversário.",
   "Tornado Aéreo": "Uma corrente de vento envolve o alvo, causando dano e enfraquecendo o próximo impacto recebido.",
@@ -130,21 +131,21 @@ const ATTACK_DESCRIPTIONS = {
   "Voz Lunar": "Sylveon entoa uma melodia envolta em energia lunar, atingindo o alvo e restaurando sua própria vida."
 };
 const EFFECT_DESCRIPTIONS = {
-  "poison": "O alvo fica envenenado e perde 2 HP ao fim de cada uma das próximas 2 rodadas.",
-  "burn": "O alvo fica queimado e perde 3 HP ao fim de cada uma das próximas 2 rodadas.",
-  "paralysis": "O alvo fica paralisado; seu próximo ataque causa 4 pontos a menos de dano.",
-  "shield": "O usuário recebe 6 pontos de escudo, que absorvem dano recebido.",
-  "heal": "O usuário recupera parte da própria vida.",
-  "mana": "O usuário recupera parte de sua mana.",
-  "reduce": "O próximo golpe recebido pelo alvo causa 4 pontos a menos de dano.",
-  "breakShield": "Remove até 6 pontos do escudo do adversário.",
-  "bonus": "O próximo ataque do usuário recebe +3 de dano.",
-  "lowHpBonus": "Se estiver com metade da vida ou menos, este golpe recebe +5 de dano.",
-  "bonusVsShield": "Causa +4 de dano adicional se o alvo estiver protegido por escudo.",
-  "pierce": "Ignora até 4 pontos de escudo do adversário.",
-  "reflect": "O usuário prepara um reflexo que devolve até 5 pontos do próximo dano recebido."
+  poison: effect => `O alvo fica envenenado e perde ${effect.amount||2} HP ao fim de cada uma das próximas ${effect.duration||2} rodadas.`,
+  burn: effect => `O alvo fica queimado e perde ${effect.amount||3} HP ao fim de cada uma das próximas ${effect.duration||2} rodadas.`,
+  paralysis: effect => `O alvo fica paralisado; seu próximo ataque causa ${effect.amount||4} pontos a menos de dano.`,
+  shield: effect => `O usuário recebe ${effect.amount||6} pontos de escudo, que absorvem dano recebido.`,
+  heal: effect => `O usuário recupera até ${effect.amount||6} pontos de vida.`,
+  mana: effect => `O usuário recupera ${effect.amount||3} pontos de mana.`,
+  reduce: effect => `O próximo golpe recebido pelo alvo causa ${effect.amount||4} pontos a menos de dano.`,
+  breakShield: effect => `Remove até ${effect.amount||6} pontos do escudo do adversário.`,
+  bonus: effect => `O próximo ataque do usuário recebe +${effect.amount||3} de dano.`,
+  lowHpBonus: effect => `Se estiver com metade da vida ou menos, este golpe recebe +${effect.amount||5} de dano.`,
+  bonusVsShield: effect => `Causa +${effect.amount||4} de dano adicional se o alvo estiver protegido por escudo.`,
+  pierce: effect => `Ignora até ${effect.amount||4} pontos de escudo do adversário.`,
+  reflect: effect => `O usuário prepara um reflexo que devolve até ${effect.amount||5} pontos do próximo dano recebido.`
 };
-const describeMove = (name,fallback,effect) => [ATTACK_DESCRIPTIONS[name] || fallback || 'O Pokémon concentra sua energia e desfere um golpe contra o adversário.', EFFECT_DESCRIPTIONS[effect?.type] || ''].filter(Boolean).join(' ');
+const describeMove = (name,fallback,effect) => [ATTACK_DESCRIPTIONS[name] || fallback || 'O Pokémon concentra sua energia e desfere um golpe contra o adversário.', EFFECT_DESCRIPTIONS[effect?.type]?.(effect) || ''].filter(Boolean).join(' ');
 
 const row = (id,name,type,hp,a1,d1,a2,d2,effect1=null,effect2=null) => {
   const [move1,move1Cost=2,desc1='Executa um ataque do tipo do Pokémon.'] = a1;
