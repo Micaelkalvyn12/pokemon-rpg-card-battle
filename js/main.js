@@ -29,6 +29,16 @@ function cardImage(card,large=false,battle=false){
   if(card.spriteIndex!==undefined&&spritePosition(card,battle))return `<div class="card-sprite ${battle?'battle-sprite':''} ${large?'large':''}" style="${spritePosition(card,battle)}" role="img" aria-label="${esc(card.name)}"></div>`;
   return `<span class="card-placeholder">${initials(card.name)}</span>`;
 }
+function renderMovePanel(card,layout='overlay'){
+  const attacks=(card.attacks||[]).slice(0,2);
+  return `<div class="tcg-move-panel ${layout==='stacked'?'tcg-move-panel-stacked':'tcg-move-panel-overlay'}" aria-label="Ataques de ${esc(card.name)}">
+    ${attacks.map((move,index)=>`<article class="tcg-move-entry">
+      <div class="tcg-move-heading"><span class="tcg-move-symbol">${index===0?'⚔':'✦'}</span><strong>${esc(move.name||`Ataque ${index+1}`)}</strong><b>${Number(move.damage)||0}</b></div>
+      <p>${esc(move.description||'O Pokémon concentra sua energia e desfere um golpe contra o adversário.')}</p>
+      <div class="tcg-move-cost">✧ ${Number(move.cost)||0} MANA</div>
+    </article>`).join('')}
+  </div>`;
+}
 function hasArtwork(card){return Boolean(safeImage(card)||spritePosition(card));}
 function availableCards(){return state.cards.filter(hasArtwork);}
 function findCard(id){return state.cards.find(c=>String(c.id)===String(id));}
@@ -83,7 +93,7 @@ function renderSetup(){
 function renderCard(card,selected=false,admin=false){
   const hasArtwork=Boolean(safeImage(card)||card.spriteIndex!==undefined);
   if(hasArtwork)return `<article class="pokemon-card artwork-card ${selected?'selected':''}" data-card-id="${esc(card.id)}" ${admin?'':'data-action="pick-card"'}>
-    <div class="artwork-frame">${cardImage(card)}<span class="artwork-hp">♥ ${Number(card.hp)||0} HP</span></div>
+    <div class="artwork-frame">${cardImage(card)}${safeImage(card)?`<span class="artwork-hp">♥ ${Number(card.hp)||0} HP</span>`:''}${renderMovePanel(card,'overlay')}</div>
     <div class="artwork-caption"><strong>${esc(card.name)}</strong><span>${typeChips(card)}</span></div>
     ${admin?`<div class="admin-card-actions"><button class="btn btn-secondary btn-small" data-action="edit-card" data-id="${esc(card.id)}">Editar</button><button class="btn btn-danger btn-small" data-action="delete-card" data-id="${esc(card.id)}">Excluir</button></div>`:''}
   </article>`;
@@ -91,7 +101,7 @@ function renderCard(card,selected=false,admin=false){
     <div class="card-head"><span class="card-name">${esc(card.name)}</span><span class="card-no">#${esc(card.id)}</span></div>
     <div class="card-image">${cardImage(card)}</div><div class="type-row">${typeChips(card)}</div>
     <div class="card-stats"><span>♥ VIDA <b>${Number(card.hp)||0}</b></span><span>✦ MANA <b>20</b></span></div>
-    <div class="card-attacks"><div class="attack-mini"><span>${esc(card.attacks?.[0]?.name||'Ataque 1')}</span><b>${Number(card.attacks?.[0]?.damage)||0} DMG</b></div><div class="attack-mini"><span>${esc(card.attacks?.[1]?.name||'Ataque 2')}</span><b>${Number(card.attacks?.[1]?.damage)||0} DMG</b></div></div>
+    <div class="card-attacks">${renderMovePanel(card,'stacked')}</div>
     ${admin?`<div class="admin-card-actions"><button class="btn btn-secondary btn-small" data-action="edit-card" data-id="${esc(card.id)}">Editar</button><button class="btn btn-danger btn-small" data-action="delete-card" data-id="${esc(card.id)}">Excluir</button></div>`:''}
   </article>`;
 }
@@ -101,7 +111,7 @@ function renderSelection(){
   const aiCount=state.participants.filter(p=>p.isAI).length;
   return `<div class="page-heading"><div><span class="eyebrow">ETAPA 02 · ESCOLHA DO TIME</span><h1>SELECIONE SEU POKÉMON</h1><p>${participant?`Vez de <b>${esc(participant.name)}</b> — Equipe ${participant.team}.`:'Todos os treinadores já escolheram.'} ${aiCount?'A IA receberá um Pokémon automaticamente.':''}</p></div><button class="btn btn-ghost" data-action="home">← Sair</button></div>
   <div class="selection-layout"><section><div class="filter-bar"><input id="selection-search" placeholder="Pesquisar Pokémon..." aria-label="Pesquisar Pokémon"><select id="selection-type"><option value="">Todos os tipos</option>${TYPES.map(t=>`<option>${t}</option>`).join('')}</select></div><div class="card-grid" id="selection-grid">${availableCards().map(c=>renderCard(c,chosen?.id===c.id)).join('')||'<div class="empty-state" style="grid-column:1/-1">Nenhum Pokémon com imagem disponível foi encontrado.</div>'}</div></section>
-  <aside class="panel selection-side"><span class="eyebrow">ESCOLHA ATUAL</span><h3>${participant?esc(participant.name):'Seleção concluída'}</h3><div class="selection-preview">${chosen?cardImage(chosen,true):'<span class="muted">Selecione uma carta</span>'}</div>${chosen?`<strong>${esc(chosen.name)}</strong><div class="type-row" style="padding:8px 0">${typeChips(chosen)}</div><div class="stat-line"><span>Vida máxima</span><b>${chosen.hp} HP</b></div><div class="stat-line"><span>Velocidade</span><b>${getPokemonSpeed(chosen)}</b></div><div class="attack-mini"><span>${esc(chosen.attacks[0].name)}</span><b>${chosen.attacks[0].damage}</b></div><div class="attack-mini"><span>${esc(chosen.attacks[1].name)}</span><b>${chosen.attacks[1].damage}</b></div>`:'<p class="select-hint">Clique em uma carta para ver os detalhes e confirmar sua escolha.</p>'}
+  <aside class="panel selection-side"><span class="eyebrow">ESCOLHA ATUAL</span><h3>${participant?esc(participant.name):'Seleção concluída'}</h3><div class="selection-preview">${chosen?cardImage(chosen,true):'<span class="muted">Selecione uma carta</span>'}</div>${chosen?`<strong>${esc(chosen.name)}</strong><div class="type-row" style="padding:8px 0">${typeChips(chosen)}</div><div class="stat-line"><span>Vida máxima</span><b>${chosen.hp} HP</b></div><div class="stat-line"><span>Velocidade</span><b>${getPokemonSpeed(chosen)}</b></div>${renderMovePanel(chosen,'stacked')}`:'<p class="select-hint">Clique em uma carta para ver os detalhes e confirmar sua escolha.</p>'}
   <button class="btn btn-primary" data-action="confirm-selection" ${!chosen||!participant?'disabled':''}>${state.selectionIndex>=state.participants.filter(p=>!p.isAI).length-1?'CONFIRMAR E INICIAR':'CONFIRMAR ESCOLHA'}</button><button class="btn btn-ghost" data-action="cancel-selection">Voltar</button><p class="select-hint">${state.selectionIndex+1} de ${state.participants.filter(p=>!p.isAI).length} escolhas humanas</p></aside></div>`;
 }
 function renderCombatant(player,enemy=false){
@@ -380,7 +390,7 @@ function renderSelectionAfterPick(){
  // Atualiza o painel de prévia sem recriar a grade inteira, preservando posição e filtros.
  document.querySelectorAll('.pokemon-card').forEach(el=>el.classList.toggle('selected',el.dataset.cardId===String(state.pendingCardId)));
  const side=document.querySelector('.selection-side');if(side){
-  side.innerHTML=`<span class="eyebrow">ESCOLHA ATUAL</span><h3>${esc(participant?.name||'Treinador')}</h3><div class="selection-preview">${chosen?cardImage(chosen,true):'<span class="muted">Selecione uma carta</span>'}</div>${chosen?`<strong>${esc(chosen.name)}</strong><div class="type-row" style="padding:8px 0">${typeChips(chosen)}</div><div class="stat-line"><span>Vida máxima</span><b>${chosen.hp} HP</b></div><div class="stat-line"><span>Velocidade</span><b>${getPokemonSpeed(chosen)}</b></div><div class="attack-mini"><span>${esc(chosen.attacks[0].name)}</span><b>${chosen.attacks[0].damage}</b></div><div class="attack-mini"><span>${esc(chosen.attacks[1].name)}</span><b>${chosen.attacks[1].damage}</b></div>`:'<p class="select-hint">Clique em uma carta para ver os detalhes.</p>'}<button class="btn btn-primary" data-action="confirm-selection" ${!chosen?'disabled':''}>${state.selectionIndex>=state.participants.filter(p=>!p.isAI).length-1?'CONFIRMAR E INICIAR':'CONFIRMAR ESCOLHA'}</button><button class="btn btn-ghost" data-action="cancel-selection">Voltar</button><p class="select-hint">${state.selectionIndex+1} de ${state.participants.filter(p=>!p.isAI).length} escolhas humanas</p>`;
+  side.innerHTML=`<span class="eyebrow">ESCOLHA ATUAL</span><h3>${esc(participant?.name||'Treinador')}</h3><div class="selection-preview">${chosen?cardImage(chosen,true):'<span class="muted">Selecione uma carta</span>'}</div>${chosen?`<strong>${esc(chosen.name)}</strong><div class="type-row" style="padding:8px 0">${typeChips(chosen)}</div><div class="stat-line"><span>Vida máxima</span><b>${chosen.hp} HP</b></div><div class="stat-line"><span>Velocidade</span><b>${getPokemonSpeed(chosen)}</b></div>${renderMovePanel(chosen,'stacked')}`:'<p class="select-hint">Clique em uma carta para ver os detalhes.</p>'}<button class="btn btn-primary" data-action="confirm-selection" ${!chosen?'disabled':''}>${state.selectionIndex>=state.participants.filter(p=>!p.isAI).length-1?'CONFIRMAR E INICIAR':'CONFIRMAR ESCOLHA'}</button><button class="btn btn-ghost" data-action="cancel-selection">Voltar</button><p class="select-hint">${state.selectionIndex+1} de ${state.participants.filter(p=>!p.isAI).length} escolhas humanas</p>`;
  }
 }
 app.addEventListener('submit',event=>{
