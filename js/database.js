@@ -1,4 +1,4 @@
-import { DEFAULT_CARDS } from './data.js';
+import { DEFAULT_CARDS } from './data.js?v=1.5-tcg';
 
 const DB_NAME = 'pokemon-rpg-card-battle';
 const DB_VERSION = 1;
