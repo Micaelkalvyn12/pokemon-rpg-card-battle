@@ -101,6 +101,47 @@ export async function seedCards(){
     tx.objectStore('meta').put({key:'pdf-card-art-v2',value:true});
     tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
   });
+  // Migração pontual: atualiza as descrições antigas das cartas padrão para o texto TCG.
+  // Textos personalizados pelo jogador são preservados.
+  const moveTextMarker = await transaction('meta','readonly',s=>s.get('tcg-attack-descriptions-v1'));
+  if(!moveTextMarker){
+    const currentCards = await getCards();
+    const cardsById = new Map(currentCards.map(card=>[String(card.id),card]));
+    const legacyDescriptions = new Set([
+      'Executa um ataque do tipo do Pokémon.',
+      'Executa um ataque especial.',
+      'Uma onda de energia mental atinge o oponente.',
+      'Libera uma explosão psíquica e cria uma barreira.',
+      'Faz um desejo que restaura parte da própria vida.',
+      'Lança uma moeda cortante e recupera energia.',
+      'Avança com uma poderosa corrente de água.',
+      'Desencadeia um ataque feroz e desequilibra o adversário.'
+    ]);
+    const migrateDB = await openDB();
+    await new Promise((resolve,reject)=>{
+      const tx=migrateDB.transaction(['cards','meta'],'readwrite');
+      const store=tx.objectStore('cards');
+      DEFAULT_CARDS.forEach(def=>{
+        const old=cardsById.get(String(def.id));
+        if(!old||!Array.isArray(old.attacks))return;
+        const updated={...old,attacks:old.attacks.map(attack=>({...attack}))};
+        let changed=false;
+        def.attacks.forEach((newAttack,index)=>{
+          const existingAttack=updated.attacks[index];
+          if(!existingAttack)return;
+          const previous=String(existingAttack.description||'').trim();
+          if(!previous||legacyDescriptions.has(previous)){
+            existingAttack.description=newAttack.description;
+            changed=true;
+          }
+        });
+        if(changed)store.put(updated);
+      });
+      tx.objectStore('meta').put({key:'tcg-attack-descriptions-v1',value:true});
+      tx.oncomplete=resolve;
+      tx.onerror=()=>reject(tx.error);
+    });
+  }
   return true;
 }
 export async function importCards(cards,{overwrite=false}={}){
