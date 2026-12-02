@@ -1,4 +1,4 @@
-import { seedCards, getCards, saveCard, removeCard, importCards, exportCards } from './database.js';
+import { seedCards, getCards, saveCard, removeCard, importCards, exportCards } from './database.js?v=1.5-tcg';
 import { createMatch, currentPlayer, executeAttack, advanceTurn, livingOpponents, checkFinished, submitAction, allActionsSubmitted, getResolutionOrder, getPlayer, getPokemonSpeed } from './combat-system.js';
 import { chooseAIMove } from './ai.js';
 import { audio } from './audio.js';
