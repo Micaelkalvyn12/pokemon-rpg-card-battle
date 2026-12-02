@@ -108,3 +108,12 @@ A V1.2 usa `assets/cards-sprite.webp` e `assets/battle-sprite.webp`, folhas de s
 - Trilha ambiente mais presente e interface renovada em estilo RPG de fantasia.
 - Pokémon sem ilustração disponível são ocultados da seleção e da escolha automática da IA.
 - Velocidade editável no painel de gerenciamento de cartas.
+
+
+## Versão 1.5 — Cartas com texto TCG
+
+- As 72 cartas padrão agora têm descrições próprias para os 144 golpes cadastrados.
+- Cada carta apresenta nome do ataque, dano base, custo de mana e texto descritivo em estilo de card game.
+- Os textos incluem os efeitos reais dos golpes no sistema: escudo, cura, veneno, queimadura, paralisia, redução de dano, quebra de escudo e outros.
+- A seleção e a prévia do Pokémon exibem os detalhes dos dois ataques.
+- A migração do banco local atualiza descrições antigas padrão sem substituir textos personalizados pelo jogador.
