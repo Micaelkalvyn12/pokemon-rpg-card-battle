@@ -274,8 +274,12 @@ const PDF_ART_INDEX = {
   Rayquaza:49, Mismagius:50, Milotic:51, Reshiram:52, Zekrom:53, Lucario:54,
   Sylveon:55, Spearow:56
 };
+const cardAssetSlug = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 DEFAULT_CARDS.forEach(card => {
   if (Object.prototype.hasOwnProperty.call(PDF_ART_INDEX, card.name)) {
-    card.spriteIndex = PDF_ART_INDEX[card.name];
+    card.spriteIndex = PDF_ART_INDEX[card.name]; // fallback para versões antigas do navegador
+    const slug = cardAssetSlug(card.name);
+    card.cardArtPath = `assets/cards/${slug}.webp`;
+    card.battleArtPath = `assets/battle-cards/${slug}.webp`;
   }
 });

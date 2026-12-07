@@ -1,4 +1,4 @@
-import { seedCards, getCards, saveCard, removeCard, importCards, exportCards } from './database.js?v=1.5-tcg';
+import { seedCards, getCards, saveCard, removeCard, importCards, exportCards } from './database.js?v=1.6-hq';
 import { createMatch, currentPlayer, executeAttack, advanceTurn, livingOpponents, checkFinished, submitAction, allActionsSubmitted, getResolutionOrder, getPlayer, getPokemonSpeed } from './combat-system.js';
 import { chooseAIMove } from './ai.js';
 import { audio } from './audio.js';
@@ -26,10 +26,11 @@ function spritePosition(card,battle=false){
 function cardImage(card,large=false,battle=false){
   const image=safeImage(card);
   if(image)return `<img class="${battle?'battle-upload-image':'uploaded-card-image'}" src="${esc(image)}" alt="${esc(card.name)}">`;
+  if(battle && card.battleArtPath)return `<img class="battle-card-image" src="${esc(card.battleArtPath)}" alt="${esc(card.name)}" loading="lazy" decoding="async">`;
+  if(!battle && card.cardArtPath)return `<img class="full-card-image" src="${esc(card.cardArtPath)}" alt="Carta de ${esc(card.name)}" loading="lazy" decoding="async">`;
   if(card.spriteIndex!==undefined&&spritePosition(card,battle))return `<div class="card-sprite ${battle?'battle-sprite':''} ${large?'large':''}" style="${spritePosition(card,battle)}" role="img" aria-label="${esc(card.name)}"></div>`;
   return `<span class="card-placeholder">${initials(card.name)}</span>`;
-}
-function renderMovePanel(card,layout='overlay'){
+}function renderMovePanel(card,layout='overlay'){
   const attacks=(card.attacks||[]).slice(0,2);
   return `<div class="tcg-move-panel ${layout==='stacked'?'tcg-move-panel-stacked':'tcg-move-panel-overlay'}" aria-label="Ataques de ${esc(card.name)}">
     ${attacks.map((move,index)=>`<article class="tcg-move-entry">
@@ -39,7 +40,7 @@ function renderMovePanel(card,layout='overlay'){
     </article>`).join('')}
   </div>`;
 }
-function hasArtwork(card){return Boolean(safeImage(card)||spritePosition(card));}
+function hasArtwork(card){return Boolean(safeImage(card)||card.cardArtPath||spritePosition(card));}
 function availableCards(){return state.cards.filter(hasArtwork);}
 function findCard(id){return state.cards.find(c=>String(c.id)===String(id));}
 function updateCards(){return getCards().then(cards=>{state.cards=cards;});}
@@ -91,21 +92,23 @@ function renderSetup(){
   <form id="setup-form"><div class="field" style="max-width:220px;margin-bottom:16px"><label>Quantidade de participantes</label><select name="teamCount" id="team-count">${[2,3,4,5].map(n=>`<option value="${n}" ${n===2?'selected':''}>${n} participantes</option>`).join('')}</select></div><div class="team-setup-grid"><div class="team-column"><h3>◈ EQUIPE A</h3>${[0,2,4].map((i)=>`<div class="participant-row team-row-${i}" data-team-row="${i}"><input class="field-input" name="p${i}name" placeholder="Treinador ${i+1}" value="${i===0?'Treinador 1':`Treinador ${i+1}`}" maxlength="22"><select name="p${i}team"><option value="A" selected>Equipe A</option><option value="B">Equipe B</option></select></div>`).join('')}</div><div class="team-column b"><h3>◈ EQUIPE B</h3>${[1,3].map(i=>`<div class="participant-row team-row-${i}" data-team-row="${i}"><input name="p${i}name" placeholder="Treinador ${i+1}" value="${i===1?'Treinador 2':`Treinador ${i+1}`}" maxlength="22"><select name="p${i}team"><option value="B" selected>Equipe B</option><option value="A">Equipe A</option></select></div>`).join('')}</div></div><p class="admin-note">Você pode alterar a equipe de cada participante. É obrigatório ter pelo menos um treinador em cada lado.</p><div class="setup-actions"><button type="button" class="btn btn-ghost" data-action="home">Cancelar</button><button class="btn btn-primary" type="submit">ESCOLHER POKÉMON →</button></div></form></section>`;
 }
 function renderCard(card,selected=false,admin=false){
-  const hasArtwork=Boolean(safeImage(card)||card.spriteIndex!==undefined);
+  const hasArtwork=Boolean(safeImage(card)||card.cardArtPath||spritePosition(card));
+  const actions=admin?`<div class="admin-card-actions"><button class="btn btn-secondary btn-small" data-action="edit-card" data-id="${esc(card.id)}">Editar</button><button class="btn btn-danger btn-small" data-action="delete-card" data-id="${esc(card.id)}">Excluir</button></div>`:'';
+  // As imagens novas já são as cartas completas do PDF: não sobrepor novamente HP, tipo ou ataques.
+  if(card.cardArtPath && !safeImage(card))return `<article class="pokemon-card full-card-art ${selected?'selected':''}" data-card-id="${esc(card.id)}" ${admin?'':'data-action="pick-card"'}><div class="full-card-frame">${cardImage(card)}</div>${actions}</article>`;
   if(hasArtwork)return `<article class="pokemon-card artwork-card ${selected?'selected':''}" data-card-id="${esc(card.id)}" ${admin?'':'data-action="pick-card"'}>
     <div class="artwork-frame">${cardImage(card)}${safeImage(card)?`<span class="artwork-hp">♥ ${Number(card.hp)||0} HP</span>`:''}${renderMovePanel(card,'overlay')}</div>
     <div class="artwork-caption"><strong>${esc(card.name)}</strong><span>${typeChips(card)}</span></div>
-    ${admin?`<div class="admin-card-actions"><button class="btn btn-secondary btn-small" data-action="edit-card" data-id="${esc(card.id)}">Editar</button><button class="btn btn-danger btn-small" data-action="delete-card" data-id="${esc(card.id)}">Excluir</button></div>`:''}
+    ${actions}
   </article>`;
   return `<article class="pokemon-card ${selected?'selected':''}" data-card-id="${esc(card.id)}" ${admin?'':'data-action="pick-card"'}>
     <div class="card-head"><span class="card-name">${esc(card.name)}</span><span class="card-no">#${esc(card.id)}</span></div>
     <div class="card-image">${cardImage(card)}</div><div class="type-row">${typeChips(card)}</div>
     <div class="card-stats"><span>♥ VIDA <b>${Number(card.hp)||0}</b></span><span>✦ MANA <b>20</b></span></div>
     <div class="card-attacks">${renderMovePanel(card,'stacked')}</div>
-    ${admin?`<div class="admin-card-actions"><button class="btn btn-secondary btn-small" data-action="edit-card" data-id="${esc(card.id)}">Editar</button><button class="btn btn-danger btn-small" data-action="delete-card" data-id="${esc(card.id)}">Excluir</button></div>`:''}
+    ${actions}
   </article>`;
-}
-function currentSelector(){return state.participants[state.selectionIndex];}
+}function currentSelector(){return state.participants[state.selectionIndex];}
 function renderSelection(){
   const participant=currentSelector();const chosen=state.pendingCardId?findCard(state.pendingCardId):null;
   const aiCount=state.participants.filter(p=>p.isAI).length;

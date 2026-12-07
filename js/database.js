@@ -1,4 +1,4 @@
-import { DEFAULT_CARDS } from './data.js?v=1.5-tcg';
+import { DEFAULT_CARDS } from './data.js?v=1.6-hq';
 
 const DB_NAME = 'pokemon-rpg-card-battle';
 const DB_VERSION = 1;
@@ -85,6 +85,16 @@ export async function seedCards(){
       let changed=false;
       if(def.spriteIndex!==undefined && Number(updated.spriteIndex)!==Number(def.spriteIndex)){
         updated.spriteIndex=def.spriteIndex;
+        changed=true;
+      }
+      // Atualiza o caminho da carta completa em todos os navegadores já usados.
+      // Imagens personalizadas carregadas pelo administrador continuam preservadas.
+      if(def.cardArtPath && updated.cardArtPath!==def.cardArtPath){
+        updated.cardArtPath=def.cardArtPath;
+        changed=true;
+      }
+      if(def.battleArtPath && updated.battleArtPath!==def.battleArtPath){
+        updated.battleArtPath=def.battleArtPath;
         changed=true;
       }
       // Corrige HP antigo somente quando ainda conserva o valor legado conhecido.

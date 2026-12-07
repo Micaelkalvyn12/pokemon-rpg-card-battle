@@ -93,3 +93,8 @@
 
 .combat-speed{white-space:nowrap;padding:5px 7px;border:1px solid #a78a586b;border-radius:8px;background:#78603a22;color:#f1d18c;font-size:8px;font-weight:900;letter-spacing:.08em}
 @media(max-width:550px){.combat-speed{font-size:7px;padding:4px 5px}}
+
+/* V1.6 — Ilustração em alta resolução derivada da arte original de cada carta. */
+.combat-art .battle-card-image{display:block;width:min(100%,210px);height:168px;max-height:100%;object-fit:contain;filter:drop-shadow(0 17px 12px #000a);animation:pokemon-idle 3.2s ease-in-out infinite}
+.combatant.enemy .combat-art .battle-card-image{transform:scaleX(-1);animation:pokemon-idle-enemy 3.4s ease-in-out infinite}
+@media(max-width:550px){.combat-art .battle-card-image{width:min(100%,165px);height:132px}}

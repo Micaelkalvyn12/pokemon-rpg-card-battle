@@ -117,3 +117,10 @@ A V1.2 usa `assets/cards-sprite.webp` e `assets/battle-sprite.webp`, folhas de s
 - Os textos incluem os efeitos reais dos golpes no sistema: escudo, cura, veneno, queimadura, paralisia, redução de dano, quebra de escudo e outros.
 - A seleção e a prévia do Pokémon exibem os detalhes dos dois ataques.
 - A migração do banco local atualiza descrições antigas padrão sem substituir textos personalizados pelo jogador.
+
+## V1.6 — Cartas completas em alta qualidade
+
+- Substitui as folhas de sprites pequenas por 57 arquivos individuais WebP, renderizados diretamente das 57 páginas do PDF final em 2x (1191 × 1685 px).
+- Na seleção, menu e painel administrativo, cada imagem mostra a carta completa, incluindo nome, tipo, HP, ATK, DEF e os dois ataques, sem textos duplicados por cima.
+- Na arena, cada Pokémon também usa uma versão individual da ilustração original, recortada para o enquadramento de batalha e preservada em alta qualidade.
+- A migração do IndexedDB atualiza os caminhos das 57 cartas padrão sem remover imagens personalizadas enviadas pelo administrador.

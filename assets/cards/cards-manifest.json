@@ -1,0 +1,515 @@
+[
+  {
+    "page": 1,
+    "pdf_name": "Mew",
+    "slug": "mew",
+    "card_path": "assets/cards/mew.webp",
+    "battle_path": "assets/battle-cards/mew.webp",
+    "card_bytes": 591306,
+    "battle_bytes": 246164
+  },
+  {
+    "page": 2,
+    "pdf_name": "Squirtle",
+    "slug": "squirtle",
+    "card_path": "assets/cards/squirtle.webp",
+    "battle_path": "assets/battle-cards/squirtle.webp",
+    "card_bytes": 368182,
+    "battle_bytes": 153064
+  },
+  {
+    "page": 3,
+    "pdf_name": "Pidgeot",
+    "slug": "pidgeot",
+    "card_path": "assets/cards/pidgeot.webp",
+    "battle_path": "assets/battle-cards/pidgeot.webp",
+    "card_bytes": 433884,
+    "battle_bytes": 190924
+  },
+  {
+    "page": 4,
+    "pdf_name": "Pikachu",
+    "slug": "pikachu",
+    "card_path": "assets/cards/pikachu.webp",
+    "battle_path": "assets/battle-cards/pikachu.webp",
+    "card_bytes": 268756,
+    "battle_bytes": 88954
+  },
+  {
+    "page": 5,
+    "pdf_name": "Nidoking",
+    "slug": "nidoking",
+    "card_path": "assets/cards/nidoking.webp",
+    "battle_path": "assets/battle-cards/nidoking.webp",
+    "card_bytes": 246704,
+    "battle_bytes": 144998
+  },
+  {
+    "page": 6,
+    "pdf_name": "Clefairy",
+    "slug": "clefairy",
+    "card_path": "assets/cards/clefairy.webp",
+    "battle_path": "assets/battle-cards/clefairy.webp",
+    "card_bytes": 446444,
+    "battle_bytes": 238614
+  },
+  {
+    "page": 7,
+    "pdf_name": "Gengar",
+    "slug": "gengar",
+    "card_path": "assets/cards/gengar.webp",
+    "battle_path": "assets/battle-cards/gengar.webp",
+    "card_bytes": 168288,
+    "battle_bytes": 63904
+  },
+  {
+    "page": 8,
+    "pdf_name": "Omanyte",
+    "slug": "omanyte",
+    "card_path": "assets/cards/omanyte.webp",
+    "battle_path": "assets/battle-cards/omanyte.webp",
+    "card_bytes": 224682,
+    "battle_bytes": 119352
+  },
+  {
+    "page": 9,
+    "pdf_name": "Alakazam",
+    "slug": "alakazam",
+    "card_path": "assets/cards/alakazam.webp",
+    "battle_path": "assets/battle-cards/alakazam.webp",
+    "card_bytes": 418742,
+    "battle_bytes": 163632
+  },
+  {
+    "page": 10,
+    "pdf_name": "Aggron",
+    "slug": "aggron",
+    "card_path": "assets/cards/aggron.webp",
+    "battle_path": "assets/battle-cards/aggron.webp",
+    "card_bytes": 158638,
+    "battle_bytes": 51534
+  },
+  {
+    "page": 11,
+    "pdf_name": "Psyduck",
+    "slug": "psyduck",
+    "card_path": "assets/cards/psyduck.webp",
+    "battle_path": "assets/battle-cards/psyduck.webp",
+    "card_bytes": 229066,
+    "battle_bytes": 71444
+  },
+  {
+    "page": 12,
+    "pdf_name": "Charizard",
+    "slug": "charizard",
+    "card_path": "assets/cards/charizard.webp",
+    "battle_path": "assets/battle-cards/charizard.webp",
+    "card_bytes": 467858,
+    "battle_bytes": 263566
+  },
+  {
+    "page": 13,
+    "pdf_name": "Ivysaur",
+    "slug": "ivysaur",
+    "card_path": "assets/cards/ivysaur.webp",
+    "battle_path": "assets/battle-cards/ivysaur.webp",
+    "card_bytes": 246038,
+    "battle_bytes": 155050
+  },
+  {
+    "page": 14,
+    "pdf_name": "Dragonite",
+    "slug": "dragonite",
+    "card_path": "assets/cards/dragonite.webp",
+    "battle_path": "assets/battle-cards/dragonite.webp",
+    "card_bytes": 242870,
+    "battle_bytes": 89654
+  },
+  {
+    "page": 15,
+    "pdf_name": "Snorlax",
+    "slug": "snorlax",
+    "card_path": "assets/cards/snorlax.webp",
+    "battle_path": "assets/battle-cards/snorlax.webp",
+    "card_bytes": 418296,
+    "battle_bytes": 44208
+  },
+  {
+    "page": 16,
+    "pdf_name": "Jolteon",
+    "slug": "jolteon",
+    "card_path": "assets/cards/jolteon.webp",
+    "battle_path": "assets/battle-cards/jolteon.webp",
+    "card_bytes": 346892,
+    "battle_bytes": 101296
+  },
+  {
+    "page": 17,
+    "pdf_name": "Ditto",
+    "slug": "ditto",
+    "card_path": "assets/cards/ditto.webp",
+    "battle_path": "assets/battle-cards/ditto.webp",
+    "card_bytes": 403420,
+    "battle_bytes": 50148
+  },
+  {
+    "page": 18,
+    "pdf_name": "Lapras",
+    "slug": "lapras",
+    "card_path": "assets/cards/lapras.webp",
+    "battle_path": "assets/battle-cards/lapras.webp",
+    "card_bytes": 432758,
+    "battle_bytes": 259540
+  },
+  {
+    "page": 19,
+    "pdf_name": "Starmine",
+    "slug": "starmine",
+    "card_path": "assets/cards/starmine.webp",
+    "battle_path": "assets/battle-cards/starmine.webp",
+    "card_bytes": 199818,
+    "battle_bytes": 66058
+  },
+  {
+    "page": 20,
+    "pdf_name": "Tangela",
+    "slug": "tangela",
+    "card_path": "assets/cards/tangela.webp",
+    "battle_path": "assets/battle-cards/tangela.webp",
+    "card_bytes": 245880,
+    "battle_bytes": 97556
+  },
+  {
+    "page": 21,
+    "pdf_name": "Eevee",
+    "slug": "eevee",
+    "card_path": "assets/cards/eevee.webp",
+    "battle_path": "assets/battle-cards/eevee.webp",
+    "card_bytes": 437064,
+    "battle_bytes": 263784
+  },
+  {
+    "page": 22,
+    "pdf_name": "Cubone",
+    "slug": "cubone",
+    "card_path": "assets/cards/cubone.webp",
+    "battle_path": "assets/battle-cards/cubone.webp",
+    "card_bytes": 206030,
+    "battle_bytes": 63742
+  },
+  {
+    "page": 23,
+    "pdf_name": "Tinkaton",
+    "slug": "tinkaton",
+    "card_path": "assets/cards/tinkaton.webp",
+    "battle_path": "assets/battle-cards/tinkaton.webp",
+    "card_bytes": 374194,
+    "battle_bytes": 194672
+  },
+  {
+    "page": 24,
+    "pdf_name": "Machamp",
+    "slug": "machamp",
+    "card_path": "assets/cards/machamp.webp",
+    "battle_path": "assets/battle-cards/machamp.webp",
+    "card_bytes": 480262,
+    "battle_bytes": 187448
+  },
+  {
+    "page": 25,
+    "pdf_name": "Articuno",
+    "slug": "articuno",
+    "card_path": "assets/cards/articuno.webp",
+    "battle_path": "assets/battle-cards/articuno.webp",
+    "card_bytes": 283600,
+    "battle_bytes": 107342
+  },
+  {
+    "page": 26,
+    "pdf_name": "Seaking",
+    "slug": "seaking",
+    "card_path": "assets/cards/seaking.webp",
+    "battle_path": "assets/battle-cards/seaking.webp",
+    "card_bytes": 447152,
+    "battle_bytes": 181806
+  },
+  {
+    "page": 27,
+    "pdf_name": "Slowking",
+    "slug": "slowking",
+    "card_path": "assets/cards/slowking.webp",
+    "battle_path": "assets/battle-cards/slowking.webp",
+    "card_bytes": 415158,
+    "battle_bytes": 168408
+  },
+  {
+    "page": 28,
+    "pdf_name": "Dewgong",
+    "slug": "dewgong",
+    "card_path": "assets/cards/dewgong.webp",
+    "battle_path": "assets/battle-cards/dewgong.webp",
+    "card_bytes": 391666,
+    "battle_bytes": 143196
+  },
+  {
+    "page": 29,
+    "pdf_name": "Arcanine",
+    "slug": "arcanine",
+    "card_path": "assets/cards/arcanine.webp",
+    "battle_path": "assets/battle-cards/arcanine.webp",
+    "card_bytes": 303490,
+    "battle_bytes": 125900
+  },
+  {
+    "page": 30,
+    "pdf_name": "Pichu",
+    "slug": "pichu",
+    "card_path": "assets/cards/pichu.webp",
+    "battle_path": "assets/battle-cards/pichu.webp",
+    "card_bytes": 295638,
+    "battle_bytes": 203806
+  },
+  {
+    "page": 31,
+    "pdf_name": "Meganium",
+    "slug": "meganium",
+    "card_path": "assets/cards/meganium.webp",
+    "battle_path": "assets/battle-cards/meganium.webp",
+    "card_bytes": 507138,
+    "battle_bytes": 202810
+  },
+  {
+    "page": 32,
+    "pdf_name": "Quilava",
+    "slug": "quilava",
+    "card_path": "assets/cards/quilava.webp",
+    "battle_path": "assets/battle-cards/quilava.webp",
+    "card_bytes": 267526,
+    "battle_bytes": 178890
+  },
+  {
+    "page": 33,
+    "pdf_name": "Totodile",
+    "slug": "totodile",
+    "card_path": "assets/cards/totodile.webp",
+    "battle_path": "assets/battle-cards/totodile.webp",
+    "card_bytes": 259514,
+    "battle_bytes": 70408
+  },
+  {
+    "page": 34,
+    "pdf_name": "Ampharos",
+    "slug": "ampharos",
+    "card_path": "assets/cards/ampharos.webp",
+    "battle_path": "assets/battle-cards/ampharos.webp",
+    "card_bytes": 479364,
+    "battle_bytes": 265426
+  },
+  {
+    "page": 35,
+    "pdf_name": "Sudowoodo",
+    "slug": "sudowoodo",
+    "card_path": "assets/cards/sudowoodo.webp",
+    "battle_path": "assets/battle-cards/sudowoodo.webp",
+    "card_bytes": 291892,
+    "battle_bytes": 112126
+  },
+  {
+    "page": 36,
+    "pdf_name": "Espeon",
+    "slug": "espeon",
+    "card_path": "assets/cards/espeon.webp",
+    "battle_path": "assets/battle-cards/espeon.webp",
+    "card_bytes": 397606,
+    "battle_bytes": 149042
+  },
+  {
+    "page": 37,
+    "pdf_name": "Umbreon",
+    "slug": "umbreon",
+    "card_path": "assets/cards/umbreon.webp",
+    "battle_path": "assets/battle-cards/umbreon.webp",
+    "card_bytes": 296192,
+    "battle_bytes": 187054
+  },
+  {
+    "page": 38,
+    "pdf_name": "Wobbuffet",
+    "slug": "wobbuffet",
+    "card_path": "assets/cards/wobbuffet.webp",
+    "battle_path": "assets/battle-cards/wobbuffet.webp",
+    "card_bytes": 301146,
+    "battle_bytes": 149302
+  },
+  {
+    "page": 39,
+    "pdf_name": "Mewtwo",
+    "slug": "mewtwo",
+    "card_path": "assets/cards/mewtwo.webp",
+    "battle_path": "assets/battle-cards/mewtwo.webp",
+    "card_bytes": 341324,
+    "battle_bytes": 129062
+  },
+  {
+    "page": 40,
+    "pdf_name": "Meowscarada",
+    "slug": "meowscarada",
+    "card_path": "assets/cards/meowscarada.webp",
+    "battle_path": "assets/battle-cards/meowscarada.webp",
+    "card_bytes": 238226,
+    "battle_bytes": 95894
+  },
+  {
+    "page": 41,
+    "pdf_name": "Lugia",
+    "slug": "lugia",
+    "card_path": "assets/cards/lugia.webp",
+    "battle_path": "assets/battle-cards/lugia.webp",
+    "card_bytes": 267432,
+    "battle_bytes": 95534
+  },
+  {
+    "page": 42,
+    "pdf_name": "Gardevoir",
+    "slug": "gardevoir",
+    "card_path": "assets/cards/gardevoir.webp",
+    "battle_path": "assets/battle-cards/gardevoir.webp",
+    "card_bytes": 434100,
+    "battle_bytes": 256198
+  },
+  {
+    "page": 43,
+    "pdf_name": "Maushold",
+    "slug": "maushold",
+    "card_path": "assets/cards/maushold.webp",
+    "battle_path": "assets/battle-cards/maushold.webp",
+    "card_bytes": 305938,
+    "battle_bytes": 125700
+  },
+  {
+    "page": 44,
+    "pdf_name": "Mimikyu",
+    "slug": "mimikyu",
+    "card_path": "assets/cards/mimikyu.webp",
+    "battle_path": "assets/battle-cards/mimikyu.webp",
+    "card_bytes": 361242,
+    "battle_bytes": 193808
+  },
+  {
+    "page": 45,
+    "pdf_name": "Blastoise",
+    "slug": "blastoise",
+    "card_path": "assets/cards/blastoise.webp",
+    "battle_path": "assets/battle-cards/blastoise.webp",
+    "card_bytes": 492040,
+    "battle_bytes": 313810
+  },
+  {
+    "page": 46,
+    "pdf_name": "Onix",
+    "slug": "onix",
+    "card_path": "assets/cards/onix.webp",
+    "battle_path": "assets/battle-cards/onix.webp",
+    "card_bytes": 222298,
+    "battle_bytes": 74382
+  },
+  {
+    "page": 47,
+    "pdf_name": "Vaporeon",
+    "slug": "vaporeon",
+    "card_path": "assets/cards/vaporeon.webp",
+    "battle_path": "assets/battle-cards/vaporeon.webp",
+    "card_bytes": 236162,
+    "battle_bytes": 93548
+  },
+  {
+    "page": 48,
+    "pdf_name": "Gyarados",
+    "slug": "gyarados",
+    "card_path": "assets/cards/gyarados.webp",
+    "battle_path": "assets/battle-cards/gyarados.webp",
+    "card_bytes": 454726,
+    "battle_bytes": 162084
+  },
+  {
+    "page": 49,
+    "pdf_name": "Donphan",
+    "slug": "donphan",
+    "card_path": "assets/cards/donphan.webp",
+    "battle_path": "assets/battle-cards/donphan.webp",
+    "card_bytes": 274834,
+    "battle_bytes": 179014
+  },
+  {
+    "page": 50,
+    "pdf_name": "Rayquaza",
+    "slug": "rayquaza",
+    "card_path": "assets/cards/rayquaza.webp",
+    "battle_path": "assets/battle-cards/rayquaza.webp",
+    "card_bytes": 275438,
+    "battle_bytes": 110648
+  },
+  {
+    "page": 51,
+    "pdf_name": "Mismagius",
+    "slug": "mismagius",
+    "card_path": "assets/cards/mismagius.webp",
+    "battle_path": "assets/battle-cards/mismagius.webp",
+    "card_bytes": 300834,
+    "battle_bytes": 213458
+  },
+  {
+    "page": 52,
+    "pdf_name": "Milotic",
+    "slug": "milotic",
+    "card_path": "assets/cards/milotic.webp",
+    "battle_path": "assets/battle-cards/milotic.webp",
+    "card_bytes": 491130,
+    "battle_bytes": 190734
+  },
+  {
+    "page": 53,
+    "pdf_name": "Reshiram",
+    "slug": "reshiram",
+    "card_path": "assets/cards/reshiram.webp",
+    "battle_path": "assets/battle-cards/reshiram.webp",
+    "card_bytes": 375084,
+    "battle_bytes": 115924
+  },
+  {
+    "page": 54,
+    "pdf_name": "Zekrom",
+    "slug": "zekrom",
+    "card_path": "assets/cards/zekrom.webp",
+    "battle_path": "assets/battle-cards/zekrom.webp",
+    "card_bytes": 327432,
+    "battle_bytes": 115658
+  },
+  {
+    "page": 55,
+    "pdf_name": "Lúcario",
+    "slug": "lucario",
+    "card_path": "assets/cards/lucario.webp",
+    "battle_path": "assets/battle-cards/lucario.webp",
+    "card_bytes": 225644,
+    "battle_bytes": 95406
+  },
+  {
+    "page": 56,
+    "pdf_name": "Sylveon",
+    "slug": "sylveon",
+    "card_path": "assets/cards/sylveon.webp",
+    "battle_path": "assets/battle-cards/sylveon.webp",
+    "card_bytes": 260752,
+    "battle_bytes": 160580
+  },
+  {
+    "page": 57,
+    "pdf_name": "Spearow",
+    "slug": "spearow",
+    "card_path": "assets/cards/spearow.webp",
+    "battle_path": "assets/battle-cards/spearow.webp",
+    "card_bytes": 234614,
+    "battle_bytes": 210458
+  }
+]
